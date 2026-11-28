@@ -1,7 +1,8 @@
 name: deploy
 
 # A commit is a deploy. This is what makes posting from a phone possible:
-# the Shortcut commits a markdown file, and this builds and ships it.
+# an iOS Shortcut commits a markdown file through the contents API, and this
+# builds and ships it. See docs/posting-from-ios.md.
 # `make prod` from the laptop still works exactly as before.
 
 on:
@@ -89,7 +90,7 @@ jobs:
           SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
         run: |
           if [ -z "$DEPLOY_SSH_KEY" ] || [ -z "$SSH_KNOWN_HOSTS" ]; then
-            echo "::error::DEPLOY_SSH_KEY / SSH_KNOWN_HOSTS not set. See docs/posting-from-ios.md."
+            echo "::error::DEPLOY_SSH_KEY / SSH_KNOWN_HOSTS not set. See README.md (Publishing)."
             exit 1
           fi
           mkdir -p ~/.ssh

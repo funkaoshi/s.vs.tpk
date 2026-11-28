@@ -15,3 +15,10 @@ and rsyncs `public/` to funkaoshi.com — the same rsync the `Makefile` runs, so
 CI can't drift. Manual runs (`workflow_dispatch`) default to the beta/staging host.
 
 `make prod` still builds and deploys from the laptop, unchanged.
+
+The workflow needs two repository secrets: `DEPLOY_SSH_KEY` (a private key
+whose public half is in `~/.ssh/authorized_keys` on funkaoshi.com) and
+`SSH_KNOWN_HOSTS` (the output of `ssh-keyscan funkaoshi.com`).
+
+Posting from the phone (iA Writer → Shortcut → contents API) is written up in
+[`docs/posting-from-ios.md`](docs/posting-from-ios.md).
