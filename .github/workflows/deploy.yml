@@ -46,6 +46,23 @@ jobs:
         with:
           fetch-depth: 1
 
+      # Since 0.152 Hugo's YAML parser treats a bare `yes`/`no`/`on`/`off` as
+      # a string, not a boolean. `draft: yes` therefore doesn't mark a page as
+      # a draft — it publishes it. Only a literal true/false is accepted here,
+      # and only inside the front matter block, so body text is ignored.
+      - name: Check draft values
+        run: |
+          bad=$(find content -name '*.md' -exec awk '
+            FNR == 1 { fm = ($0 ~ /^---[ \t\r]*$/); next }
+            fm && /^---[ \t\r]*$/ { fm = 0; next }
+            fm && /^draft:/ && !/^draft:[ \t]*(true|false)[ \t]*(#.*)?\r?$/ { print FILENAME ": " $0 }
+          ' {} +)
+          if [ -n "$bad" ]; then
+            echo "::error::draft must be exactly true or false (draft: yes publishes the page)."
+            printf '%s\n' "$bad"
+            exit 1
+          fi
+
       # Key the cache on the LFS object ids at HEAD, so an unchanged image set
       # is a hit. `restore-keys` takes the last cache when a new image lands:
       # `git lfs pull` then fetches only the objects that are actually missing.
