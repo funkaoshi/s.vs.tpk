@@ -24,9 +24,15 @@ on:
           - prod
         default: staging
 
+# One queue per target, so a staging run can never cancel or displace a prod
+# one. No cancel-in-progress: killing a run mid-rsync leaves the live site
+# half-updated, since --delete removes files as it goes. GitHub still keeps
+# only the newest pending run in each group, so a burst of pushes ends with
+# one deploy of the latest commit, not a queue of stale ones.
+# The target expression must match TARGET in the Deploy step below.
 concurrency:
-  group: deploy
-  cancel-in-progress: true
+  group: deploy-${{ github.event_name == 'workflow_dispatch' && inputs.target || 'prod' }}
+  cancel-in-progress: false
 
 jobs:
   deploy:
