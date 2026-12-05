@@ -1,6 +1,7 @@
 ---
 title: Dragonmeet 2026
 date: 2026-12-04
+bluesky: https://bsky.app/profile/save.vs.totalpartykill.ca/post/3n3euog7a6s2g
 tag:
 - osr
 - dragonmeet
