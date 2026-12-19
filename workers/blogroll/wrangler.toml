@@ -14,5 +14,5 @@ preview_id = "b3794ed983bc495f914a1cb7b1443263"
 name = "RATE_LIMITER"
 namespace_id = "1001"
   [ratelimits.simple]
-  limit = 60,
+  limit = 60
   period = 60
