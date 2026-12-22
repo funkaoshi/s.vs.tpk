@@ -8,10 +8,7 @@ name: deploy
 on:
   push:
     branches: [master]
-    # The blogroll worker is deployed separately with wrangler and its
-    # contents are pulled client-side, so it can't change the built site.
     paths-ignore:
-      - 'workers/**'
       - 'README.md'
       - 'docs/**'
   workflow_dispatch:
