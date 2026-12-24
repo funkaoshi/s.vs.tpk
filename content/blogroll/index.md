@@ -1,6 +1,6 @@
 ---
 title: "Blogroll"
-description: "OSR blogs I follow."
+description: "The latest posts from OSR blogs I follow."
 type: blogroll
 ---
 

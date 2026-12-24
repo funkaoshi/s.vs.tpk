@@ -86,6 +86,13 @@ jobs:
           hugo-version: '0.157.0'
           extended: true
 
+      # Saves each blog's latest post for the blogroll page. Feeds that fail fall
+      # back to the committed data/blogroll.json, so this never blocks a deploy.
+      - name: Fetch blogroll posts
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python3 scripts/fetch-blogroll.py
+
       # Bare `hugo`, matching Makefile:build. No -D: drafts stay unpublished.
       - name: Build
         run: hugo

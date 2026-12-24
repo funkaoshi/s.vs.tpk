@@ -12,7 +12,11 @@ deploy-staging:
 deploy:
 	rsync -avz --delete --delete-excluded --exclude='.DS_Store' public/ ramanan@funkaoshi.com:/home/ramanan/save.vs.totalpartykill.ca/
 
-prod: build deploy
+# Save the latest post from each blog in the blogroll, for the next build.
+blogroll:
+	python3 scripts/fetch-blogroll.py
+
+prod: blogroll build deploy
 
 staging: build deploy-staging
 

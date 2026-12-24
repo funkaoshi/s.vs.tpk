@@ -1,22 +1,94 @@
 {{ define "main" }}
+{{- /*
+  The blogs come from the same OPML file the page offers for download. Their
+  latest posts come from data/blogroll.json, saved by scripts/fetch-blogroll.py.
+  Blogs with no saved post are listed at the end.
+*/ -}}
+{{- $saved := dict }}
+{{- if fileExists "data/blogroll.json" }}
+  {{- $saved = os.ReadFile "data/blogroll.json" | transform.Unmarshal }}
+{{- end }}
+{{- $posts := $saved.posts | default dict }}
+{{- $opml := os.ReadFile "static/grab-bag/blogroll.opml" | transform.Unmarshal (dict "format" "xml") }}
+{{- $seen := dict }}
+{{- $active := slice }}
+{{- $quiet := slice }}
+{{- range $opml.body.outline.outline }}
+  {{- /* Some titles are double-escaped. Checking the title drops duplicates. */ -}}
+  {{- $title := index . "-title" | htmlUnescape }}
+  {{- if not (index $seen (lower $title)) }}
+    {{- $seen = merge $seen (dict (lower $title) true) }}
+    {{- $blog := dict "title" $title "url" (index . "-htmlUrl") "sort" (lower $title) }}
+    {{- with index $posts (index . "-xmlUrl" | default "") }}
+      {{- $active = $active | append (merge $blog (dict "post" . "date" .date)) }}
+    {{- else }}
+      {{- $quiet = $quiet | append $blog }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- $active = sort $active "date" "desc" }}
 <article>
   <h1>{{ .Title }}</h1>
-  <div class="content">
+  <div class="content blogroll">
     {{ .Content }}
 
-    {{- /* Built from the same OPML file the page offers for download. */ -}}
-    {{- $opml := os.ReadFile "static/grab-bag/blogroll.opml" | transform.Unmarshal (dict "format" "xml") }}
-    {{- $blogs := dict }}
-    {{ range $opml.body.outline.outline }}
-      {{- /* Some titles are double-escaped. Keying on title drops duplicates. */ -}}
-      {{- $title := index . "-title" | htmlUnescape }}
-      {{- $blogs = merge $blogs (dict (lower $title) (dict "title" $title "url" (index . "-htmlUrl"))) }}
+    {{- with $saved.fetched }}
+    <p class="blogroll-updated">The latest from each blog, as of {{ (time.AsTime .).Format "January 2, 2006" }}.</p>
+    {{- end }}
+
+    {{- with $active }}
+    {{- $now := time.AsTime $saved.fetched }}
+    {{- $week := ($now.AddDate 0 0 -7).Format "2006-01-02T15:04:05Z" }}
+    {{- $month := ($now.AddDate 0 -1 0).Format "2006-01-02T15:04:05Z" }}
+    {{- $year := ($now.AddDate -1 0 0).Format "2006-01-02T15:04:05Z" }}
+    {{- $group := "" }}
+    {{- range . }}
+      {{- $next := "From the vaults" }}
+      {{- if ge .date $week }}{{ $next = "This week" }}
+      {{- else if ge .date $month }}{{ $next = "This month" }}
+      {{- else if ge .date $year }}{{ $next = "This past year" }}
+      {{- end }}
+      {{- if ne $next $group }}
+    <h2>{{ $next }}</h2>
+        {{- $group = $next }}
+      {{- end }}
+      {{- template "blogroll-post" . }}
+    {{- end }}
+    {{- end }}
+
+    {{- with $quiet }}
+    {{- if $active }}
+    <h2>Also worth reading</h2>
     {{- end }}
     <ul>
-      {{- range $blogs }}
+      {{- range sort . "sort" }}
       <li><a href="{{ .url }}">{{ .title }}</a></li>
       {{- end }}
     </ul>
+    {{- end }}
   </div>
 </article>
+
+<style>
+.blogroll h2 {
+  margin: 2em 0 0.8em;
+  border-bottom: 1px solid #000;
+  font-size: 1.1em;
+}
+.blogroll-updated, .blogroll-source { font-size: 0.75em; color: #666; }
+.blogroll-post { margin: 0 0 1.4em; overflow-wrap: anywhere; }
+.blogroll-post p { margin: 0; }
+.blogroll-title { font-weight: 700; line-height: 1.25; }
+.blogroll-excerpt { font-size: 0.85em; line-height: 1.4; }
+</style>
 {{ end }}
+
+{{ define "blogroll-post" }}
+    <div class="blogroll-post">
+      <p class="blogroll-source"><a href="{{ .url }}">{{ .title }}</a>{{ with .date }} · <time datetime="{{ . }}">{{ (time.AsTime .).Format "January 2, 2006" }}</time>{{ end }}</p>
+      <p class="blogroll-title"><a href="{{ .post.url }}">{{ .post.title }}</a></p>
+      {{- with .post.excerpt }}
+      <p class="blogroll-excerpt">{{ . }}</p>
+      {{- end }}
+    </div>
+{{- end }}
