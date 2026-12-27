@@ -5,8 +5,8 @@ tag:
 - planetsmashergames
 - wargame
 - dragonmeet
-img:
-bluesky:
+img: /assets/img/a-billion-suns-age-of-unity.jpg
+bluesky: https://bsky.app/profile/save.vs.totalpartykill.ca/post/3n5mt35ghec2k
 ---
 
 ![A Billion Suns Cover](/assets/img/a-billion-suns-cover.jpg)

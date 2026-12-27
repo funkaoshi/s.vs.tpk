@@ -1,5 +1,5 @@
 {
-  "fetched": "2026-12-24T18:30:06Z",
+  "fetched": "2026-12-27T04:45:41Z",
   "posts": {
     "https://diyanddragons.blogspot.com/feeds/posts/default?alt=rss": {
       "title": "My 2025 in Review",
@@ -44,10 +44,10 @@
       "excerpt": "Bathtub Reviews are an excuse for me to read modules a little more closely. I’m doing them to critique a wide range of modules from the perspective of my own table and to learn for my own module design. They’re stream…"
     },
     "https://riseupcomus.blogspot.com/feeds/posts/default?alt=rss": {
-      "title": "Against Skeleton Key Powers",
-      "url": "https://riseupcomus.blogspot.com/2026/12/against-skeleton-key-powers.html",
-      "date": "2026-12-23T15:39:35Z",
-      "excerpt": "In his essay \"A Lock with No Key,\" Derek draws on some language established by Arnold K. and Sersa Victory to make a point about dungeon design: When making a dungeon, it is better to put paths forward behind \"soft…"
+      "title": "OSE House Rule: The Lion Lays Down with the Lamb",
+      "url": "https://riseupcomus.blogspot.com/2026/12/ose-house-rule-lion-lays-down-with-lamb.html",
+      "date": "2026-12-25T18:40:01Z",
+      "excerpt": "If an NPC rolls a natural 12 for their reaction roll or morale check, they offer to join the company's side as retainers. Enemy fighters will be impressed with the bravery of knights and (assuming they have a reputation…"
     },
     "https://www.explorersdesign.com/rss/": {
       "title": "A Coward's Defense of Carl",
@@ -164,10 +164,10 @@
       "excerpt": "This post originally appeared as an update on our crowdfunding campaign for MACE OF THE MONKEY KING. Support us on Kickstarter >>>HERE<<< + A TTRPG’s character advancement system is a theory of power: it tells you where…"
     },
     "https://alexschroeder.ch/view/index.rss": {
-      "title": "2026-12-15 Cross-country skiing in Goms",
-      "url": "https://alexschroeder.ch/view/2026-12-15-goms",
-      "date": "2026-12-21T15:31:59Z",
-      "excerpt": "2026-12-15 Cross-country skiing in Goms Friends have a holiday apartment and they kindly let us use it for a week. And I’m still fascinated by grainy black and white photos and so I’m using the AgBr app with the…"
+      "title": "2026-12-26 Grammar-checking in Emacs",
+      "url": "https://alexschroeder.ch/view/2026-12-26-langtool",
+      "date": "2026-12-26T15:20:24Z",
+      "excerpt": "2026-12-26 Grammar-checking in Emacs This requires a Java runtime environment (JRE) and languagetool-commandline.jar which you can get by downloading LanguageTool-stable.zip. I unzipped it into ~/.local/share and ended…"
     }
   }
 }
