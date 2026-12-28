@@ -29,7 +29,7 @@ Luke has made many books and games with a more substances. That is to say words.
 
 Violence has a lot of fans. There are a lot of adventures and writing about the game out there already. Being set in ‘the real world’ is likely quite inviting when it comes to producing supplements. You know what your town and street are like, what fucked up things happen in the world. I wonder if there is an uptick in interest in the game with the release of GTA 6.
 
-I made a joke at the start about paying pounds for this game. But as zines go this one has great mouth feel. A thick cardstock cover. Nice paper. Pretty fonts. All the good stuff. I think I paid a pound per page for this zine. That feels like a lot, but Luke didn’t make me buy it. He released the game for free, it’s on his blog. But sometimes it’s nice to pay for something you like.
+I made a joke at the start about paying pounds for this game. But as zines go this one has great mouth feel. A thick cardstock cover. Nice paper. Pretty fonts. All the good stuff. I think I paid a pound per page for this zine. Give or take. That feels like a lot, but Luke didn’t make me buy it. He released the game for free, it’s on his blog. But sometimes it’s nice to pay for something you like.
 
 
 [lg]: https://lukegearing.blot.im
